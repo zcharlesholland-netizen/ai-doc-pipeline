@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+
+  <!-- Background -->
+  <rect width="900" height="520" fill="#f0f2f5" rx="12"/>
+
+  <!-- Title -->
+  <text x="450" y="40" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a1a2e">Azure AI Document Processing Pipeline</text>
+  <text x="450" y="60" text-anchor="middle" font-size="12" fill="#666">End-to-end architecture</text>
+
+  <!-- USER BOX -->
+  <rect x="30" y="200" width="120" height="80" rx="10" fill="white" stroke="#0078d4" stroke-width="2"/>
+  <text x="90" y="232" text-anchor="middle" font-size="24">🧑‍💻</text>
+  <text x="90" y="255" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a1a2e">User</text>
+  <text x="90" y="270" text-anchor="middle" font-size="10" fill="#666">Uploads document</text>
+
+  <!-- Arrow: User -> Flask -->
+  <line x1="150" y1="240" x2="200" y2="240" stroke="#0078d4" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="175" y="233" text-anchor="middle" font-size="9" fill="#666">PDF/IMG</text>
+
+  <!-- FLASK BOX -->
+  <rect x="200" y="180" width="140" height="120" rx="10" fill="white" stroke="#0078d4" stroke-width="2.5"/>
+  <rect x="200" y="180" width="140" height="32" rx="10" fill="#0078d4"/>
+  <rect x="200" y="196" width="140" height="16" fill="#0078d4"/>
+  <text x="270" y="201" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Flask Web App</text>
+  <text x="270" y="228" text-anchor="middle" font-size="10" fill="#444">app.py</text>
+  <text x="270" y="245" text-anchor="middle" font-size="10" fill="#444">Receives upload</text>
+  <text x="270" y="260" text-anchor="middle" font-size="10" fill="#444">Orchestrates pipeline</text>
+  <text x="270" y="275" text-anchor="middle" font-size="10" fill="#444">Renders results</text>
+
+  <!-- Arrow: Flask -> Doc Intelligence -->
+  <line x1="340" y1="210" x2="430" y2="160" stroke="#0078d4" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="0"/>
+  <text x="390" y="178" text-anchor="middle" font-size="9" fill="#666">file bytes</text>
+
+  <!-- Arrow: Flask -> OpenAI -->
+  <line x1="340" y1="240" x2="430" y2="240" stroke="#0078d4" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="385" y="233" text-anchor="middle" font-size="9" fill="#666">extracted fields</text>
+
+  <!-- Arrow: Flask -> Blob -->
+  <line x1="340" y1="270" x2="430" y2="320" stroke="#0078d4" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="390" y="310" text-anchor="middle" font-size="9" fill="#666">JSON result</text>
+
+  <!-- DOCUMENT INTELLIGENCE BOX -->
+  <rect x="430" y="90" width="200" height="120" rx="10" fill="white" stroke="#0078d4" stroke-width="2"/>
+  <rect x="430" y="90" width="200" height="32" rx="10" fill="#0078d4"/>
+  <rect x="430" y="106" width="200" height="16" fill="#0078d4"/>
+  <text x="530" y="111" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Azure Document Intelligence</text>
+  <text x="530" y="140" text-anchor="middle" font-size="10" fill="#444">prebuilt-invoice model</text>
+  <text x="530" y="156" text-anchor="middle" font-size="10" fill="#444">Extracts labeled fields</text>
+  <text x="530" y="172" text-anchor="middle" font-size="10" fill="#444">Returns confidence scores</text>
+
+  <!-- Return arrow: Doc Intelligence -> Flask -->
+  <line x1="430" y1="175" x2="360" y2="220" stroke="#28a745" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowGreen)"/>
+  <text x="382" y="208" text-anchor="middle" font-size="9" fill="#28a745">fields + confidence</text>
+
+  <!-- OPENAI BOX -->
+  <rect x="430" y="185" width="200" height="120" rx="10" fill="white" stroke="#0078d4" stroke-width="2"/>
+  <rect x="430" y="185" width="200" height="32" rx="10" fill="#0078d4"/>
+  <rect x="430" y="201" width="200" height="16" fill="#0078d4"/>
+  <text x="530" y="206" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Azure OpenAI</text>
+  <text x="530" y="234" text-anchor="middle" font-size="10" fill="#444">gpt-4o-mini deployment</text>
+  <text x="530" y="250" text-anchor="middle" font-size="10" fill="#444">Validates + categorizes</text>
+  <text x="530" y="266" text-anchor="middle" font-size="10" fill="#444">Detects anomalies</text>
+  <text x="530" y="282" text-anchor="middle" font-size="10" fill="#444">Returns enrichment JSON</text>
+
+  <!-- Return arrow: OpenAI -> Flask -->
+  <line x1="430" y1="245" x2="340" y2="245" stroke="#28a745" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowGreen)"/>
+  <text x="385" y="258" text-anchor="middle" font-size="9" fill="#28a745">enrichment JSON</text>
+
+  <!-- BLOB STORAGE BOX -->
+  <rect x="430" y="285" width="200" height="110" rx="10" fill="white" stroke="#0078d4" stroke-width="2"/>
+  <rect x="430" y="285" width="200" height="32" rx="10" fill="#0078d4"/>
+  <rect x="430" y="301" width="200" height="16" fill="#0078d4"/>
+  <text x="530" y="306" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Azure Blob Storage</text>
+  <text x="530" y="334" text-anchor="middle" font-size="10" fill="#444">document-results container</text>
+  <text x="530" y="350" text-anchor="middle" font-size="10" fill="#444">Stores {uuid}.json</text>
+  <text x="530" y="366" text-anchor="middle" font-size="10" fill="#444">Retrievable by document ID</text>
+
+  <!-- Return arrow: Blob -> Flask -->
+  <line x1="430" y1="335" x2="340" y2="275" stroke="#28a745" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowGreen)"/>
+  <text x="372" y="295" text-anchor="middle" font-size="9" fill="#28a745">document_id</text>
+
+  <!-- RESULTS BOX -->
+  <rect x="680" y="200" width="170" height="80" rx="10" fill="white" stroke="#28a745" stroke-width="2"/>
+  <rect x="680" y="200" width="170" height="32" rx="10" fill="#28a745"/>
+  <rect x="680" y="216" width="170" height="16" fill="#28a745"/>
+  <text x="765" y="221" text-anchor="middle" font-size="11" font-weight="bold" fill="white">Results Page</text>
+  <text x="765" y="248" text-anchor="middle" font-size="10" fill="#444">Extracted fields table</text>
+  <text x="765" y="264" text-anchor="middle" font-size="10" fill="#444">Enrichment output</text>
+
+  <!-- Arrow: Flask -> Results -->
+  <line x1="340" y1="240" x2="680" y2="240" stroke="#28a745" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowGreen)"/>
+  <text x="510" y="233" text-anchor="middle" font-size="9" fill="#28a745">render results.html</text>
+
+  <!-- LEGEND -->
+  <rect x="30" y="420" width="840" height="75" rx="8" fill="white" stroke="#ddd" stroke-width="1"/>
+  <text x="50" y="442" font-size="11" font-weight="bold" fill="#444">Legend</text>
+  <line x1="50" y1="458" x2="90" y2="458" stroke="#0078d4" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="100" y="462" font-size="10" fill="#444">Request / data flow</text>
+  <line x1="200" y1="458" x2="240" y2="458" stroke="#28a745" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowGreen)"/>
+  <text x="250" y="462" font-size="10" fill="#444">Response / return data</text>
+  <text x="50" y="482" font-size="10" fill="#666">All Azure services authenticate via keys stored in .env — never committed to source control</text>
+  <text x="50" y="496" font-size="10" fill="#666">Uploaded files are deleted from local disk after processing — only the JSON result persists in Blob Storage</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#0078d4"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#28a745"/>
+    </marker>
+  </defs>
+
+</svg>
