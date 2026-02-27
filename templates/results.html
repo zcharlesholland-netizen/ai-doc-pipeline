@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results — AI Document Pipeline</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Processing Complete</h1>
+        <p class="subtitle">File: <strong>{{ filename }}</strong> | Document ID: <code>{{ document_id }}</code></p>
+
+        <div class="section">
+            <h2>AI Enrichment</h2>
+            <div class="enrichment-grid">
+                <div class="enrichment-card {{ 'pass' if enrichment.validation == 'PASSED' else 'fail' }}">
+                    <h4>Validation</h4>
+                    <p>{{ enrichment.validation }}</p>
+                </div>
+                <div class="enrichment-card">
+                    <h4>Category</h4>
+                    <p>{{ enrichment.category }}</p>
+                </div>
+                <div class="enrichment-card">
+                    <h4>Recommended Action</h4>
+                    <p>{{ enrichment.recommended_action }}</p>
+                </div>
+                <div class="enrichment-card">
+                    <h4>Summary</h4>
+                    <p>{{ enrichment.summary }}</p>
+                </div>
+            </div>
+
+            {% if enrichment.anomalies %}
+            <div class="anomalies">
+                <h4>Anomalies Detected</h4>
+                <ul>
+                    {% for anomaly in enrichment.anomalies %}
+                    <li>{{ anomaly }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if enrichment.confidence_flags %}
+            <div class="confidence-flags">
+                <h4>Low Confidence Fields</h4>
+                <ul>
+                    {% for flag in enrichment.confidence_flags %}
+                    <li>{{ flag }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>Extracted Fields</h2>
+            <table class="fields-table">
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Value</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for field_name, field_data in extracted_fields.items() %}
+                    <tr>
+                        <td>{{ field_name }}</td>
+                        <td>{{ field_data.value }}</td>
+                        <td>
+                            <span class="confidence {{ 'high' if field_data.confidence and field_data.confidence >= 0.8 else 'low' }}">
+                                {{ field_data.confidence if field_data.confidence else 'N/A' }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="actions">
+            <a href="/result/{{ document_id }}" class="btn" target="_blank">Download JSON</a>
+            <a href="/" class="btn secondary">Process Another Document</a>
+        </div>
+    </div>
+</body>
+</html>

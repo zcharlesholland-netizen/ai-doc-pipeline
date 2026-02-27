@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Document Pipeline</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>AI Document Processing Pipeline</h1>
+        <p class="subtitle">Upload an invoice or structured document to extract and analyze its contents using Azure AI.</p>
+
+        <div class="upload-box">
+            <form action="/process" method="POST" enctype="multipart/form-data">
+                <div class="file-input-wrapper">
+                    <input type="file" name="file" id="file" accept=".pdf,.png,.jpg,.jpeg" required>
+                    <label for="file">Choose a file (PDF, PNG, JPG)</label>
+                </div>
+                <button type="submit" class="submit-btn">Process Document</button>
+            </form>
+        </div>
+
+        <div class="pipeline-info">
+            <h3>Pipeline Steps</h3>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-num">1</span>
+                    <span>Azure Document Intelligence extracts fields</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">2</span>
+                    <span>Azure OpenAI validates and enriches data</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">3</span>
+                    <span>Result saved to Azure Blob Storage</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.querySelector('form').addEventListener('submit', function() {
+            document.querySelector('.submit-btn').textContent = 'Processing...';
+            document.querySelector('.submit-btn').disabled = true;
+        });
+    </script>
+</body>
+</html>
